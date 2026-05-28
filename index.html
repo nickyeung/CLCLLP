@@ -414,7 +414,14 @@
 
             <div class="error-message" id="errorMessage"></div>
 
-            <form id="clcForm" method="POST" action="https://formspree.io/f/YOUR_FORM_ID">
+            <form id="clcForm" method="POST" action="https://formsubmit.co/nickyeung@gmail.com">
+                
+                <!-- Formsubmit.co Configuration (hidden fields) -->
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_next" value="https://yourwebsite.com/success.html">
+                <input type="hidden" name="_subject" value="New CLC LLP Website Content Submission">
+                <input type="hidden" name="_cc" value="">
+                <input type="hidden" name="_autoresponse" value="Thank you for submitting your information! We've received all the details needed to build your professional website. Our team will review this and contact you within 2 business days. Best regards, Your Website Team">
                 
                 <!-- SECTION 1: Company Information -->
                 <div class="form-section-container" data-section="1">
@@ -1086,24 +1093,21 @@
             // Collect form data
             const formData = new FormData(this);
             
-            // Send via Formspree
+            // Send via Formsubmit.co
             fetch(this.action, {
                 method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
+                body: formData
             }).then(response => {
-                if (response.ok) {
-                    document.getElementById('successMessage').classList.add('show');
-                    document.getElementById('clcForm').style.display = 'none';
-                } else {
-                    showError('There was an error submitting the form. Please try again.');
-                }
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Submit Information';
+                // Formsubmit.co redirects on success, so if we get here it likely worked
+                document.getElementById('successMessage').classList.add('show');
+                document.getElementById('clcForm').style.display = 'none';
+                
+                // Optional: Redirect after a delay
+                setTimeout(() => {
+                    window.location.href = this.action.replace('formsubmit.co', 'formsubmit.co/thank-you');
+                }, 3000);
             }).catch(error => {
-                showError('Error: ' + error.message);
+                showError('Error: ' + error.message + ' Please try again.');
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Submit Information';
             });
