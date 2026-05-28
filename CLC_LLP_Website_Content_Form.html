@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLC LLP - Website Project Information Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a4d7f;
+            --secondary: #2d7ab8;
+            --accent: #d4af37;
+            --text: #2c3e50;
+            --light-bg: #f8f9fa;
+            --border: #e0e6ed;
+            --success: #27ae60;
+            --error: #c0392b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8ecf1 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(26, 77, 127, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 0.9em;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-section {
+            padding: 40px;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.9em;
+            color: var(--text);
+            text-align: right;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-row.three {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+            font-size: 0.95em;
+        }
+
+        .required::after {
+            content: ' *';
+            color: var(--error);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="phone"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            background-color: #fafbfc;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="phone"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(45, 122, 184, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--secondary);
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .form-divider {
+            margin: 40px 0;
+            border: none;
+            border-top: 2px solid var(--border);
+        }
+
+        .help-text {
+            font-size: 0.85em;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border);
+        }
+
+        button {
+            padding: 14px 35px;
+            font-size: 1em;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: white;
+            min-width: 200px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(45, 122, 184, 0.3);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-reset {
+            background: var(--light-bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-reset:hover {
+            background: #f0f3f7;
+            border-color: var(--secondary);
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--success);
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--error);
+        }
+
+        .error-message.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-hidden {
+            display: none;
+        }
+
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border);
+        }
+
+        .btn-prev, .btn-next {
+            padding: 12px 25px;
+            background: var(--light-bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-prev:hover, .btn-next:hover {
+            background: #f0f3f7;
+            border-color: var(--secondary);
+        }
+
+        .btn-prev:disabled, .btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row.three {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+
+            .button-group,
+            .step-navigation {
+                flex-direction: column;
+            }
+
+            .btn-submit,
+            .btn-reset,
+            .btn-prev,
+            .btn-next {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>CLC LLP</h1>
+            <p>Website Project</p>
+            <p class="subtitle">Company Information Form</p>
+        </div>
+
+        <div class="form-section">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressText">Section 1 of 12</span>
+                </div>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✓ Thank you! Your information has been submitted successfully. We'll review it and contact you within 2 business days.
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <form id="clcForm" method="POST" action="https://formspree.io/f/YOUR_FORM_ID">
+                
+                <!-- SECTION 1: Company Information -->
+                <div class="form-section-container" data-section="1">
+                    <h2 class="section-title">1. Company Information</h2>
+
+                    <div class="form-group">
+                        <label for="companyName" class="required">Official Company Name</label>
+                        <input type="text" id="companyName" name="companyName" required placeholder="e.g., CLC LLP">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyDescription" class="required">Company Description (2-3 sentences)</label>
+                        <textarea id="companyDescription" name="companyDescription" required placeholder="Describe what CLC LLP does..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tagline">Company Tagline/Mission Statement</label>
+                        <input type="text" id="tagline" name="tagline" placeholder="e.g., Expert Accounting. Strategic Growth. Trusted Guidance.">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mainPhone" class="required">Main Office Phone</label>
+                            <input type="phone" id="mainPhone" name="mainPhone" required placeholder="(555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="mainEmail" class="required">Main Office Email</label>
+                            <input type="email" id="mainEmail" name="mainEmail" required placeholder="info@clcllp.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="streetAddress" class="required">Street Address</label>
+                            <input type="text" id="streetAddress" name="streetAddress" required placeholder="123 Business Ave, Suite 100">
+                        </div>
+                    </div>
+
+                    <div class="form-row three">
+                        <div class="form-group">
+                            <label for="city" class="required">City</label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state" class="required">State</label>
+                            <input type="text" id="state" name="state" required maxlength="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="zip" class="required">Zip Code</label>
+                            <input type="text" id="zip" name="zip" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="multipleLocations">Additional Office Locations?</label>
+                        <select id="multipleLocations" name="multipleLocations">
+                            <option value="">Select...</option>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="additionalLocationsGroup" style="display:none;">
+                        <label for="additionalLocations">List Additional Office Addresses (one per line)</label>
+                        <textarea id="additionalLocations" name="additionalLocations" placeholder="Address 1&#10;Address 2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foundedYear">Year Founded</label>
+                        <input type="number" id="foundedYear" name="foundedYear" placeholder="2010">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyHistory">Company Story/History (150-200 words)</label>
+                        <textarea id="companyHistory" name="companyHistory" placeholder="Tell us about your company's history..."></textarea>
+                        <p class="help-text">Optional but recommended for website impact</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: Services -->
+                <div class="form-section-container section-hidden" data-section="2">
+                    <h2 class="section-title">2. Services</h2>
+
+                    <div class="form-group">
+                        <label class="required">Which services does CLC LLP offer? (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service1" name="services" value="Tax Preparation & Planning">
+                                <label for="service1">Tax Preparation & Planning</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service2" name="services" value="Bookkeeping & Accounting">
+                                <label for="service2">Bookkeeping & Accounting</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service3" name="services" value="Payroll Services">
+                                <label for="service3">Payroll Services</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service4" name="services" value="Audit & Compilation">
+                                <label for="service4">Audit & Compilation</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service5" name="services" value="Business Consulting">
+                                <label for="service5">Business Consulting</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service6" name="services" value="Financial Planning">
+                                <label for="service6">Financial Planning</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service7" name="services" value="CFO Services">
+                                <label for="service7">CFO Services</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="service8" name="services" value="Forensic Accounting">
+                                <label for="service8">Forensic Accounting</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceDescriptions">Describe your main services in detail (100-150 words each)</label>
+                        <textarea id="serviceDescriptions" name="serviceDescriptions" placeholder="For each service listed above, provide a brief description of what you offer..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Service Features (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feature1" name="serviceFeatures" value="Virtual/Remote Services">
+                                <label for="feature1">Virtual/Remote Services</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feature2" name="serviceFeatures" value="Cloud-Based Solutions">
+                                <label for="feature2">Cloud-Based Solutions</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feature3" name="serviceFeatures" value="Quick Turnaround">
+                                <label for="feature3">Quick Turnaround</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feature4" name="serviceFeatures" value="Affordable Pricing">
+                                <label for="feature4">Affordable Pricing</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feature5" name="serviceFeatures" value="Customized Solutions">
+                                <label for="feature5">Customized Solutions</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feature6" name="serviceFeatures" value="Industry-Specific Expertise">
+                                <label for="feature6">Industry-Specific Expertise</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: Industries & Specializations -->
+                <div class="form-section-container section-hidden" data-section="3">
+                    <h2 class="section-title">3. Industries & Specializations</h2>
+
+                    <div class="form-group">
+                        <label>Which industries do you specialize in? (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ind1" name="industries" value="Technology/Software">
+                                <label for="ind1">Technology/Software</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ind2" name="industries" value="Healthcare/Medical">
+                                <label for="ind2">Healthcare/Medical</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ind3" name="industries" value="Real Estate">
+                                <label for="ind3">Real Estate</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ind4" name="industries" value="Retail & E-Commerce">
+                                <label for="ind4">Retail & E-Commerce</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ind5" name="industries" value="Manufacturing">
+                                <label for="ind5">Manufacturing</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ind6" name="industries" value="Professional Services">
+                                <label for="ind6">Professional Services</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ind7" name="industries" value="Non-Profit">
+                                <label for="ind7">Non-Profit Organizations</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="ind8" name="industries" value="Construction">
+                                <label for="ind8">Construction</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Which business types do you work with? (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="btype1" name="businessTypes" value="Startups">
+                                <label for="btype1">Startups</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="btype2" name="businessTypes" value="Small Businesses">
+                                <label for="btype2">Small Businesses</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="btype3" name="businessTypes" value="Mid-Size Businesses">
+                                <label for="btype3">Mid-Size Businesses</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="btype4" name="businessTypes" value="Sole Proprietors">
+                                <label for="btype4">Sole Proprietors</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="btype5" name="businessTypes" value="Partnerships">
+                                <label for="btype5">Partnerships</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="btype6" name="businessTypes" value="LLCs">
+                                <label for="btype6">LLCs</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="btype7" name="businessTypes" value="Corporations">
+                                <label for="btype7">Corporations</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="btype8" name="businessTypes" value="Non-Profits">
+                                <label for="btype8">Non-Profits</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: Team Information -->
+                <div class="form-section-container section-hidden" data-section="4">
+                    <h2 class="section-title">4. Team Information</h2>
+
+                    <div class="form-group">
+                        <label for="totalEmployees">Total Number of Employees/Staff</label>
+                        <input type="number" id="totalEmployees" name="totalEmployees" placeholder="e.g., 15">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numCpas">Number of CPAs/Partners</label>
+                        <input type="number" id="numCpas" name="numCpas" placeholder="e.g., 3">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teamMembers">Team Member Details</label>
+                        <textarea id="teamMembers" name="teamMembers" placeholder="Format: Name | Title | Credentials | Email&#10;Example: John Smith | CPA Partner | Tax Planning | john@clcllp.com&#10;Multiple entries: one per line"></textarea>
+                        <p class="help-text">Use format: Name | Title | Credentials | Email</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teamBios">Team Member Bios (Optional)</label>
+                        <textarea id="teamBios" name="teamBios" placeholder="[Name] - [Bio text]&#10;Keep each bio to 2-3 sentences"></textarea>
+                        <p class="help-text">2-3 sentences per person. Format: [Name] - [Bio]</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 5: Credentials & Certifications -->
+                <div class="form-section-container section-hidden" data-section="5">
+                    <h2 class="section-title">5. Credentials & Certifications</h2>
+
+                    <div class="form-group">
+                        <label>Professional Certifications (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cert1" name="certifications" value="CPA">
+                                <label for="cert1">CPA (Certified Public Accountant)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cert2" name="certifications" value="CFE">
+                                <label for="cert2">CFE (Certified Fraud Examiner)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cert3" name="certifications" value="EA">
+                                <label for="cert3">EA (Enrolled Agent)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cert4" name="certifications" value="QuickBooks">
+                                <label for="cert4">QuickBooks Certification</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cert5" name="certifications" value="AICPA">
+                                <label for="cert5">AICPA Member</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cert6" name="certifications" value="State Bar">
+                                <label for="cert6">State Bar Association</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="awards">Awards & Recognition</label>
+                        <textarea id="awards" name="awards" placeholder="Award Name - Year&#10;Best Accounting Firm 2023 - Local Business Magazine&#10;Top 10 CPAs - Industry Publication"></textarea>
+                        <p class="help-text">One award per line. Include year if available</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="yearsExperience">Combined Years of Experience</label>
+                        <input type="number" id="yearsExperience" name="yearsExperience" placeholder="e.g., 45">
+                    </div>
+                </div>
+
+                <!-- SECTION 6: Client Information -->
+                <div class="form-section-container section-hidden" data-section="6">
+                    <h2 class="section-title">6. Client Information</h2>
+
+                    <div class="form-group">
+                        <label for="clientSize">What is your typical client size?</label>
+                        <select id="clientSize" name="clientSize">
+                            <option value="">Select...</option>
+                            <option value="1-5 employees">Very Small (1-5 employees)</option>
+                            <option value="6-25 employees">Small (6-25 employees)</option>
+                            <option value="26-100 employees">Medium (26-100 employees)</option>
+                            <option value="100+ employees">Large (100+ employees)</option>
+                            <option value="Mix of all sizes">Mix of all sizes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="testimonials">Client Testimonials</label>
+                        <textarea id="testimonials" name="testimonials" placeholder="Format: [Client Name] - [Company] - [Testimonial]&#10;&#10;Example:&#10;John Wilson - ABC Manufacturing - CLC LLP completely transformed our accounting processes and saved us thousands in taxes. Highly recommended!"></textarea>
+                        <p class="help-text">Provide 2-3 testimonials. Format: [Client Name] - [Company] - [Testimonial]</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="caseStudies">Case Studies/Success Stories (Optional)</label>
+                        <textarea id="caseStudies" name="caseStudies" placeholder="Describe a notable client success story or case study (200-300 words)..."></textarea>
+                    </div>
+                </div>
+
+                <!-- SECTION 7: Value Propositions -->
+                <div class="form-section-container section-hidden" data-section="7">
+                    <h2 class="section-title">7. Unique Value Propositions</h2>
+
+                    <div class="form-group">
+                        <label>What are your key competitive advantages? (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="adv1" name="advantages" value="Personalized Service">
+                                <label for="adv1">Personalized Service</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="adv2" name="advantages" value="Lower Fees">
+                                <label for="adv2">Lower Fees</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="adv3" name="advantages" value="Quick Turnaround">
+                                <label for="adv3">Quick Turnaround Time</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="adv4" name="advantages" value="Technology-Driven">
+                                <label for="adv4">Technology-Driven</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="adv5" name="advantages" value="Industry Expertise">
+                                <label for="adv5">Industry Expertise</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="adv6" name="advantages" value="Proactive Tax Planning">
+                                <label for="adv6">Proactive Tax Planning</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="adv7" name="advantages" value="Strong Client Relationships">
+                                <label for="adv7">Strong Client Relationships</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="adv8" name="advantages" value="Quality Assurance">
+                                <label for="adv8">Quality Assurance</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="advantagesDetail">Elaborate on your top 3 competitive advantages (100 words each)</label>
+                        <textarea id="advantagesDetail" name="advantagesDetail" placeholder="Explain what makes you different from competitors..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coreValues">Core Company Values (one per line)</label>
+                        <textarea id="coreValues" name="coreValues" placeholder="Integrity&#10;Excellence&#10;Client-Focused&#10;Innovation&#10;Trust"></textarea>
+                    </div>
+                </div>
+
+                <!-- SECTION 8: Pricing & Process -->
+                <div class="form-section-container section-hidden" data-section="8">
+                    <h2 class="section-title">8. Service Pricing & Process</h2>
+
+                    <div class="form-group">
+                        <label for="pricingModel">How do you primarily charge for services?</label>
+                        <select id="pricingModel" name="pricingModel">
+                            <option value="">Select...</option>
+                            <option value="Hourly Rates">Hourly Rates</option>
+                            <option value="Fixed Fees">Fixed Fees</option>
+                            <option value="Value-Based Pricing">Value-Based Pricing</option>
+                            <option value="Retainer Packages">Retainer Packages</option>
+                            <option value="Combination">Combination</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pricingDetails">Pricing Details (Optional - can be kept confidential)</label>
+                        <textarea id="pricingDetails" name="pricingDetails" placeholder="Provide pricing information or range..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceProcess">Describe your typical client onboarding/service process</label>
+                        <textarea id="serviceProcess" name="serviceProcess" placeholder="Example:&#10;1. Initial Consultation - Free 30-minute meeting&#10;2. Document Review - Collect and review financial documents&#10;3. Assessment - Analyze current situation&#10;4. Proposal - Present customized service plan&#10;5. Engagement - Formalize agreement and begin services"></textarea>
+                        <p class="help-text">List 3-5 steps in your process</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 9: Technology & Online Presence -->
+                <div class="form-section-container section-hidden" data-section="9">
+                    <h2 class="section-title">9. Technology & Online Presence</h2>
+
+                    <div class="form-group">
+                        <label>Which online platforms do you currently use? (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="platform1" name="platforms" value="Facebook">
+                                <label for="platform1">Facebook</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="platform2" name="platforms" value="LinkedIn">
+                                <label for="platform2">LinkedIn</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="platform3" name="platforms" value="Instagram">
+                                <label for="platform3">Instagram</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="platform4" name="platforms" value="Twitter">
+                                <label for="platform4">Twitter</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="platform5" name="platforms" value="YouTube">
+                                <label for="platform5">YouTube</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="platform6" name="platforms" value="Client Portal">
+                                <label for="platform6">Client Portal</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="platform7" name="platforms" value="None">
+                                <label for="platform7">None</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="socialLinks">Social Media URLs</label>
+                        <textarea id="socialLinks" name="socialLinks" placeholder="LinkedIn: https://...&#10;Facebook: https://...&#10;Instagram: https://..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="softwareTools">What accounting software/tools do you use?</label>
+                        <textarea id="softwareTools" name="softwareTools" placeholder="QuickBooks&#10;Xero&#10;Tax software&#10;etc."></textarea>
+                    </div>
+                </div>
+
+                <!-- SECTION 10: Marketing & Content -->
+                <div class="form-section-container section-hidden" data-section="10">
+                    <h2 class="section-title">10. Marketing & Content</h2>
+
+                    <div class="form-group">
+                        <label for="blogTopics">What are 5-10 blog topics you'd like to cover?</label>
+                        <textarea id="blogTopics" name="blogTopics" placeholder="Tax Planning Tips for Small Businesses&#10;Year-End Tax Checklist&#10;Common Bookkeeping Mistakes&#10;etc. (one per line)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="faqs">What are the most common questions clients ask?</label>
+                        <textarea id="faqs" name="faqs" placeholder="Q: How much does your service cost?&#10;A: Our pricing varies based on...&#10;&#10;Q: How long does tax preparation take?&#10;A: ..."></textarea>
+                        <p class="help-text">Format: Q: [Question] | A: [Answer]</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taxGuides">What tax guides or resources would you like to create?</label>
+                        <textarea id="taxGuides" name="taxGuides" placeholder="2024 Tax Deduction Guide&#10;Tax Planning for Freelancers&#10;Real Estate Tax Strategies&#10;(one per line)"></textarea>
+                    </div>
+                </div>
+
+                <!-- SECTION 11: Website Design Preferences -->
+                <div class="form-section-container section-hidden" data-section="11">
+                    <h2 class="section-title">11. Website Design Preferences</h2>
+
+                    <div class="form-group">
+                        <label for="designStyle">What is your preferred website style?</label>
+                        <select id="designStyle" name="designStyle">
+                            <option value="">Select...</option>
+                            <option value="Professional & Conservative">Professional & Conservative</option>
+                            <option value="Modern & Contemporary">Modern & Contemporary</option>
+                            <option value="Minimalist & Clean">Minimalist & Clean</option>
+                            <option value="Creative & Unique">Creative & Unique</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>What website features are important to you? (Select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feat1" name="websiteFeatures" value="Client Portal">
+                                <label for="feat1">Client Portal</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feat2" name="websiteFeatures" value="Online Scheduling">
+                                <label for="feat2">Online Scheduling</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feat3" name="websiteFeatures" value="Live Chat">
+                                <label for="feat3">Live Chat</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feat4" name="websiteFeatures" value="Blog">
+                                <label for="feat4">Blog</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feat5" name="websiteFeatures" value="Resource Downloads">
+                                <label for="feat5">Resource Downloads</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feat6" name="websiteFeatures" value="Team Bios">
+                                <label for="feat6">Team Bios</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feat7" name="websiteFeatures" value="Testimonials">
+                                <label for="feat7">Testimonials Section</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="feat8" name="websiteFeatures" value="Video Content">
+                                <label for="feat8">Video Content</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brandColors">Preferred Brand Colors (if any)</label>
+                        <input type="text" id="brandColors" name="brandColors" placeholder="e.g., Blue #1A4D7F, Gold #D4AF37">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalNotes">Any other design notes or preferences?</label>
+                        <textarea id="additionalNotes" name="additionalNotes" placeholder="Describe any other design preferences..."></textarea>
+                    </div>
+                </div>
+
+                <!-- SECTION 12: Goals & Additional Information -->
+                <div class="form-section-container section-hidden" data-section="12">
+                    <h2 class="section-title">12. Goals & Additional Information</h2>
+
+                    <div class="form-group">
+                        <label for="websiteGoals">What are your main goals for this website?</label>
+                        <textarea id="websiteGoals" name="websiteGoals" placeholder="Generate leads, showcase services, educate clients, build credibility, etc."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="targetAudience">Describe your ideal client/target audience</label>
+                        <textarea id="targetAudience" name="targetAudience" placeholder="Who should your website appeal to?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="keyMessages">What are the 3-5 key messages you want to communicate on your website?</label>
+                        <textarea id="keyMessages" name="keyMessages" placeholder="Key message 1&#10;Key message 2&#10;Key message 3&#10;(one per line)"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="finalNotes">Any additional information or special requests for the website?</label>
+                        <textarea id="finalNotes" name="finalNotes" placeholder="Share any other details we should know..."></textarea>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <h3 style="color: var(--primary); margin: 20px 0 15px; font-size: 1.2em;">Contact Information</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactName" class="required">Primary Contact Name</label>
+                            <input type="text" id="contactName" name="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone" class="required">Contact Phone Number</label>
+                            <input type="phone" id="contactPhone" name="contactPhone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactEmail" class="required">Contact Email Address</label>
+                        <input type="email" id="contactEmail" name="contactEmail" required>
+                    </div>
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="step-navigation">
+                    <button type="button" class="btn-prev" id="prevBtn" onclick="changeSection(-1)">← Previous</button>
+                    <button type="button" class="btn-next" id="nextBtn" onclick="changeSection(1)">Next →</button>
+                </div>
+
+                <div class="button-group" style="display:none;" id="submitGroup">
+                    <button type="submit" class="btn-submit" id="submitBtn">Submit Information</button>
+                    <button type="reset" class="btn-reset">Clear Form</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 12;
+
+        function showSection(sectionNum) {
+            // Hide all sections
+            document.querySelectorAll('.form-section-container').forEach(section => {
+                section.classList.add('section-hidden');
+            });
+
+            // Show current section
+            document.querySelector(`[data-section="${sectionNum}"]`).classList.remove('section-hidden');
+
+            // Update progress
+            const progress = (sectionNum / totalSections) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Section ${sectionNum} of ${totalSections}`;
+
+            // Update button states
+            document.getElementById('prevBtn').disabled = sectionNum === 1;
+            document.getElementById('nextBtn').disabled = sectionNum === totalSections;
+            
+            if (sectionNum === totalSections) {
+                document.getElementById('submitGroup').style.display = 'flex';
+                document.querySelector('.step-navigation').style.display = 'none';
+            } else {
+                document.getElementById('submitGroup').style.display = 'none';
+                document.querySelector('.step-navigation').style.display = 'flex';
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function changeSection(direction) {
+            currentSection += direction;
+            if (currentSection < 1) currentSection = 1;
+            if (currentSection > totalSections) currentSection = totalSections;
+            showSection(currentSection);
+        }
+
+        // Show/hide additional locations field
+        document.getElementById('multipleLocations').addEventListener('change', function() {
+            const group = document.getElementById('additionalLocationsGroup');
+            group.style.display = this.value === 'yes' ? 'block' : 'none';
+        });
+
+        // Form submission
+        document.getElementById('clcForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            // Collect form data
+            const formData = new FormData(this);
+            
+            // Send via Formspree
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    document.getElementById('successMessage').classList.add('show');
+                    document.getElementById('clcForm').style.display = 'none';
+                } else {
+                    showError('There was an error submitting the form. Please try again.');
+                }
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Information';
+            }).catch(error => {
+                showError('Error: ' + error.message);
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Information';
+            });
+        });
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+        }
+
+        // Initialize - show first section
+        showSection(1);
+    </script>
+</body>
+</html>
