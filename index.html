@@ -296,21 +296,6 @@
             animation: slideDown 0.3s ease;
         }
 
-        .error-message {
-            display: none;
-            background: #f8d7da;
-            color: #721c24;
-            padding: 20px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            border-left: 4px solid var(--error);
-        }
-
-        .error-message.show {
-            display: block;
-            animation: slideDown 0.3s ease;
-        }
-
         @keyframes slideDown {
             from {
                 opacity: 0;
@@ -353,6 +338,10 @@
         .btn-prev:disabled, .btn-next:disabled {
             opacity: 0.5;
             cursor: not-allowed;
+        }
+
+        .hidden-field {
+            display: none;
         }
 
         @media (max-width: 768px) {
@@ -412,16 +401,13 @@
                 ✓ Thank you! Your information has been submitted successfully. We'll review it and contact you within 2 business days.
             </div>
 
-            <div class="error-message" id="errorMessage"></div>
-
-            <form id="clcForm" method="POST" action="https://formsubmit.co/nickyeung@gmail.com">
+            <!-- FORMSUBMIT.CO FORM -->
+            <form id="clcForm" action="https://formsubmit.co/nickyeung@gmail.com" method="POST">
                 
-                <!-- Formsubmit.co Configuration (hidden fields) -->
+                <!-- Formsubmit Hidden Fields -->
                 <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_next" value="https://yourwebsite.com/success.html">
-                <input type="hidden" name="_subject" value="New CLC LLP Website Content Submission">
-                <input type="hidden" name="_cc" value="">
-                <input type="hidden" name="_autoresponse" value="Thank you for submitting your information! We've received all the details needed to build your professional website. Our team will review this and contact you within 2 business days. Best regards, Your Website Team">
+                <input type="hidden" name="_subject" value="CLC LLP Website Content Form Submission">
+                <input type="hidden" name="_template" value="table">
                 
                 <!-- SECTION 1: Company Information -->
                 <div class="form-section-container" data-section="1">
@@ -429,55 +415,55 @@
 
                     <div class="form-group">
                         <label for="companyName" class="required">Official Company Name</label>
-                        <input type="text" id="companyName" name="companyName" required placeholder="e.g., CLC LLP">
+                        <input type="text" id="companyName" name="Company Name" required placeholder="e.g., CLC LLP">
                     </div>
 
                     <div class="form-group">
                         <label for="companyDescription" class="required">Company Description (2-3 sentences)</label>
-                        <textarea id="companyDescription" name="companyDescription" required placeholder="Describe what CLC LLP does..."></textarea>
+                        <textarea id="companyDescription" name="Company Description" required placeholder="Describe what CLC LLP does..."></textarea>
                     </div>
 
                     <div class="form-group">
                         <label for="tagline">Company Tagline/Mission Statement</label>
-                        <input type="text" id="tagline" name="tagline" placeholder="e.g., Expert Accounting. Strategic Growth. Trusted Guidance.">
+                        <input type="text" id="tagline" name="Company Tagline" placeholder="e.g., Expert Accounting. Strategic Growth. Trusted Guidance.">
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label for="mainPhone" class="required">Main Office Phone</label>
-                            <input type="phone" id="mainPhone" name="mainPhone" required placeholder="(555) 123-4567">
+                            <input type="phone" id="mainPhone" name="Main Phone" required placeholder="(555) 123-4567">
                         </div>
                         <div class="form-group">
                             <label for="mainEmail" class="required">Main Office Email</label>
-                            <input type="email" id="mainEmail" name="mainEmail" required placeholder="info@clcllp.com">
+                            <input type="email" id="mainEmail" name="Main Email" required placeholder="info@clcllp.com">
                         </div>
                     </div>
 
                     <div class="form-row full">
                         <div class="form-group">
                             <label for="streetAddress" class="required">Street Address</label>
-                            <input type="text" id="streetAddress" name="streetAddress" required placeholder="123 Business Ave, Suite 100">
+                            <input type="text" id="streetAddress" name="Street Address" required placeholder="123 Business Ave, Suite 100">
                         </div>
                     </div>
 
                     <div class="form-row three">
                         <div class="form-group">
                             <label for="city" class="required">City</label>
-                            <input type="text" id="city" name="city" required>
+                            <input type="text" id="city" name="City" required>
                         </div>
                         <div class="form-group">
                             <label for="state" class="required">State</label>
-                            <input type="text" id="state" name="state" required maxlength="2">
+                            <input type="text" id="state" name="State" required maxlength="2">
                         </div>
                         <div class="form-group">
                             <label for="zip" class="required">Zip Code</label>
-                            <input type="text" id="zip" name="zip" required>
+                            <input type="text" id="zip" name="Zip Code" required>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="multipleLocations">Additional Office Locations?</label>
-                        <select id="multipleLocations" name="multipleLocations">
+                        <select id="multipleLocations" name="Multiple Locations">
                             <option value="">Select...</option>
                             <option value="yes">Yes</option>
                             <option value="no">No</option>
@@ -486,17 +472,17 @@
 
                     <div class="form-group" id="additionalLocationsGroup" style="display:none;">
                         <label for="additionalLocations">List Additional Office Addresses (one per line)</label>
-                        <textarea id="additionalLocations" name="additionalLocations" placeholder="Address 1&#10;Address 2"></textarea>
+                        <textarea id="additionalLocations" name="Additional Locations" placeholder="Address 1&#10;Address 2"></textarea>
                     </div>
 
                     <div class="form-group">
                         <label for="foundedYear">Year Founded</label>
-                        <input type="number" id="foundedYear" name="foundedYear" placeholder="2010">
+                        <input type="number" id="foundedYear" name="Year Founded" placeholder="2010">
                     </div>
 
                     <div class="form-group">
                         <label for="companyHistory">Company Story/History (150-200 words)</label>
-                        <textarea id="companyHistory" name="companyHistory" placeholder="Tell us about your company's history..."></textarea>
+                        <textarea id="companyHistory" name="Company History" placeholder="Tell us about your company's history..."></textarea>
                         <p class="help-text">Optional but recommended for website impact</p>
                     </div>
                 </div>
@@ -509,35 +495,35 @@
                         <label class="required">Which services does CLC LLP offer? (Select all that apply)</label>
                         <div class="checkbox-group">
                             <div class="checkbox-item">
-                                <input type="checkbox" id="service1" name="services" value="Tax Preparation & Planning">
+                                <input type="checkbox" id="service1" name="Services Offered" value="Tax Preparation & Planning">
                                 <label for="service1">Tax Preparation & Planning</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="service2" name="services" value="Bookkeeping & Accounting">
+                                <input type="checkbox" id="service2" name="Services Offered" value="Bookkeeping & Accounting">
                                 <label for="service2">Bookkeeping & Accounting</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="service3" name="services" value="Payroll Services">
+                                <input type="checkbox" id="service3" name="Services Offered" value="Payroll Services">
                                 <label for="service3">Payroll Services</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="service4" name="services" value="Audit & Compilation">
+                                <input type="checkbox" id="service4" name="Services Offered" value="Audit & Compilation">
                                 <label for="service4">Audit & Compilation</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="service5" name="services" value="Business Consulting">
+                                <input type="checkbox" id="service5" name="Services Offered" value="Business Consulting">
                                 <label for="service5">Business Consulting</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="service6" name="services" value="Financial Planning">
+                                <input type="checkbox" id="service6" name="Services Offered" value="Financial Planning">
                                 <label for="service6">Financial Planning</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="service7" name="services" value="CFO Services">
+                                <input type="checkbox" id="service7" name="Services Offered" value="CFO Services">
                                 <label for="service7">CFO Services</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="service8" name="services" value="Forensic Accounting">
+                                <input type="checkbox" id="service8" name="Services Offered" value="Forensic Accounting">
                                 <label for="service8">Forensic Accounting</label>
                             </div>
                         </div>
@@ -545,34 +531,34 @@
 
                     <div class="form-group">
                         <label for="serviceDescriptions">Describe your main services in detail (100-150 words each)</label>
-                        <textarea id="serviceDescriptions" name="serviceDescriptions" placeholder="For each service listed above, provide a brief description of what you offer..."></textarea>
+                        <textarea id="serviceDescriptions" name="Service Descriptions" placeholder="For each service listed above, provide a brief description of what you offer..."></textarea>
                     </div>
 
                     <div class="form-group">
                         <label>Service Features (Select all that apply)</label>
                         <div class="checkbox-group">
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feature1" name="serviceFeatures" value="Virtual/Remote Services">
+                                <input type="checkbox" id="feature1" name="Service Features" value="Virtual/Remote Services">
                                 <label for="feature1">Virtual/Remote Services</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feature2" name="serviceFeatures" value="Cloud-Based Solutions">
+                                <input type="checkbox" id="feature2" name="Service Features" value="Cloud-Based Solutions">
                                 <label for="feature2">Cloud-Based Solutions</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feature3" name="serviceFeatures" value="Quick Turnaround">
+                                <input type="checkbox" id="feature3" name="Service Features" value="Quick Turnaround">
                                 <label for="feature3">Quick Turnaround</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feature4" name="serviceFeatures" value="Affordable Pricing">
+                                <input type="checkbox" id="feature4" name="Service Features" value="Affordable Pricing">
                                 <label for="feature4">Affordable Pricing</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feature5" name="serviceFeatures" value="Customized Solutions">
+                                <input type="checkbox" id="feature5" name="Service Features" value="Customized Solutions">
                                 <label for="feature5">Customized Solutions</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feature6" name="serviceFeatures" value="Industry-Specific Expertise">
+                                <input type="checkbox" id="feature6" name="Service Features" value="Industry-Specific Expertise">
                                 <label for="feature6">Industry-Specific Expertise</label>
                             </div>
                         </div>
@@ -587,35 +573,35 @@
                         <label>Which industries do you specialize in? (Select all that apply)</label>
                         <div class="checkbox-group">
                             <div class="checkbox-item">
-                                <input type="checkbox" id="ind1" name="industries" value="Technology/Software">
+                                <input type="checkbox" id="ind1" name="Industries" value="Technology/Software">
                                 <label for="ind1">Technology/Software</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="ind2" name="industries" value="Healthcare/Medical">
+                                <input type="checkbox" id="ind2" name="Industries" value="Healthcare/Medical">
                                 <label for="ind2">Healthcare/Medical</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="ind3" name="industries" value="Real Estate">
+                                <input type="checkbox" id="ind3" name="Industries" value="Real Estate">
                                 <label for="ind3">Real Estate</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="ind4" name="industries" value="Retail & E-Commerce">
+                                <input type="checkbox" id="ind4" name="Industries" value="Retail & E-Commerce">
                                 <label for="ind4">Retail & E-Commerce</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="ind5" name="industries" value="Manufacturing">
+                                <input type="checkbox" id="ind5" name="Industries" value="Manufacturing">
                                 <label for="ind5">Manufacturing</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="ind6" name="industries" value="Professional Services">
+                                <input type="checkbox" id="ind6" name="Industries" value="Professional Services">
                                 <label for="ind6">Professional Services</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="ind7" name="industries" value="Non-Profit">
+                                <input type="checkbox" id="ind7" name="Industries" value="Non-Profit">
                                 <label for="ind7">Non-Profit Organizations</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="ind8" name="industries" value="Construction">
+                                <input type="checkbox" id="ind8" name="Industries" value="Construction">
                                 <label for="ind8">Construction</label>
                             </div>
                         </div>
@@ -625,35 +611,35 @@
                         <label>Which business types do you work with? (Select all that apply)</label>
                         <div class="checkbox-group">
                             <div class="checkbox-item">
-                                <input type="checkbox" id="btype1" name="businessTypes" value="Startups">
+                                <input type="checkbox" id="btype1" name="Business Types" value="Startups">
                                 <label for="btype1">Startups</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="btype2" name="businessTypes" value="Small Businesses">
+                                <input type="checkbox" id="btype2" name="Business Types" value="Small Businesses">
                                 <label for="btype2">Small Businesses</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="btype3" name="businessTypes" value="Mid-Size Businesses">
+                                <input type="checkbox" id="btype3" name="Business Types" value="Mid-Size Businesses">
                                 <label for="btype3">Mid-Size Businesses</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="btype4" name="businessTypes" value="Sole Proprietors">
+                                <input type="checkbox" id="btype4" name="Business Types" value="Sole Proprietors">
                                 <label for="btype4">Sole Proprietors</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="btype5" name="businessTypes" value="Partnerships">
+                                <input type="checkbox" id="btype5" name="Business Types" value="Partnerships">
                                 <label for="btype5">Partnerships</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="btype6" name="businessTypes" value="LLCs">
+                                <input type="checkbox" id="btype6" name="Business Types" value="LLCs">
                                 <label for="btype6">LLCs</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="btype7" name="businessTypes" value="Corporations">
+                                <input type="checkbox" id="btype7" name="Business Types" value="Corporations">
                                 <label for="btype7">Corporations</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="btype8" name="businessTypes" value="Non-Profits">
+                                <input type="checkbox" id="btype8" name="Business Types" value="Non-Profits">
                                 <label for="btype8">Non-Profits</label>
                             </div>
                         </div>
@@ -666,23 +652,23 @@
 
                     <div class="form-group">
                         <label for="totalEmployees">Total Number of Employees/Staff</label>
-                        <input type="number" id="totalEmployees" name="totalEmployees" placeholder="e.g., 15">
+                        <input type="number" id="totalEmployees" name="Total Employees" placeholder="e.g., 15">
                     </div>
 
                     <div class="form-group">
                         <label for="numCpas">Number of CPAs/Partners</label>
-                        <input type="number" id="numCpas" name="numCpas" placeholder="e.g., 3">
+                        <input type="number" id="numCpas" name="Number of CPAs" placeholder="e.g., 3">
                     </div>
 
                     <div class="form-group">
                         <label for="teamMembers">Team Member Details</label>
-                        <textarea id="teamMembers" name="teamMembers" placeholder="Format: Name | Title | Credentials | Email&#10;Example: John Smith | CPA Partner | Tax Planning | john@clcllp.com&#10;Multiple entries: one per line"></textarea>
+                        <textarea id="teamMembers" name="Team Members" placeholder="Format: Name | Title | Credentials | Email&#10;Example: John Smith | CPA Partner | Tax Planning | john@clcllp.com&#10;Multiple entries: one per line"></textarea>
                         <p class="help-text">Use format: Name | Title | Credentials | Email</p>
                     </div>
 
                     <div class="form-group">
                         <label for="teamBios">Team Member Bios (Optional)</label>
-                        <textarea id="teamBios" name="teamBios" placeholder="[Name] - [Bio text]&#10;Keep each bio to 2-3 sentences"></textarea>
+                        <textarea id="teamBios" name="Team Bios" placeholder="[Name] - [Bio text]&#10;Keep each bio to 2-3 sentences"></textarea>
                         <p class="help-text">2-3 sentences per person. Format: [Name] - [Bio]</p>
                     </div>
                 </div>
@@ -695,27 +681,27 @@
                         <label>Professional Certifications (Select all that apply)</label>
                         <div class="checkbox-group">
                             <div class="checkbox-item">
-                                <input type="checkbox" id="cert1" name="certifications" value="CPA">
+                                <input type="checkbox" id="cert1" name="Certifications" value="CPA">
                                 <label for="cert1">CPA (Certified Public Accountant)</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="cert2" name="certifications" value="CFE">
+                                <input type="checkbox" id="cert2" name="Certifications" value="CFE">
                                 <label for="cert2">CFE (Certified Fraud Examiner)</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="cert3" name="certifications" value="EA">
+                                <input type="checkbox" id="cert3" name="Certifications" value="EA">
                                 <label for="cert3">EA (Enrolled Agent)</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="cert4" name="certifications" value="QuickBooks">
+                                <input type="checkbox" id="cert4" name="Certifications" value="QuickBooks">
                                 <label for="cert4">QuickBooks Certification</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="cert5" name="certifications" value="AICPA">
+                                <input type="checkbox" id="cert5" name="Certifications" value="AICPA">
                                 <label for="cert5">AICPA Member</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="cert6" name="certifications" value="State Bar">
+                                <input type="checkbox" id="cert6" name="Certifications" value="State Bar">
                                 <label for="cert6">State Bar Association</label>
                             </div>
                         </div>
@@ -723,13 +709,13 @@
 
                     <div class="form-group">
                         <label for="awards">Awards & Recognition</label>
-                        <textarea id="awards" name="awards" placeholder="Award Name - Year&#10;Best Accounting Firm 2023 - Local Business Magazine&#10;Top 10 CPAs - Industry Publication"></textarea>
+                        <textarea id="awards" name="Awards" placeholder="Award Name - Year&#10;Best Accounting Firm 2023 - Local Business Magazine&#10;Top 10 CPAs - Industry Publication"></textarea>
                         <p class="help-text">One award per line. Include year if available</p>
                     </div>
 
                     <div class="form-group">
                         <label for="yearsExperience">Combined Years of Experience</label>
-                        <input type="number" id="yearsExperience" name="yearsExperience" placeholder="e.g., 45">
+                        <input type="number" id="yearsExperience" name="Years of Experience" placeholder="e.g., 45">
                     </div>
                 </div>
 
@@ -739,7 +725,7 @@
 
                     <div class="form-group">
                         <label for="clientSize">What is your typical client size?</label>
-                        <select id="clientSize" name="clientSize">
+                        <select id="clientSize" name="Typical Client Size">
                             <option value="">Select...</option>
                             <option value="1-5 employees">Very Small (1-5 employees)</option>
                             <option value="6-25 employees">Small (6-25 employees)</option>
@@ -751,13 +737,13 @@
 
                     <div class="form-group">
                         <label for="testimonials">Client Testimonials</label>
-                        <textarea id="testimonials" name="testimonials" placeholder="Format: [Client Name] - [Company] - [Testimonial]&#10;&#10;Example:&#10;John Wilson - ABC Manufacturing - CLC LLP completely transformed our accounting processes and saved us thousands in taxes. Highly recommended!"></textarea>
+                        <textarea id="testimonials" name="Testimonials" placeholder="Format: [Client Name] - [Company] - [Testimonial]&#10;&#10;Example:&#10;John Wilson - ABC Manufacturing - CLC LLP completely transformed our accounting processes and saved us thousands in taxes. Highly recommended!"></textarea>
                         <p class="help-text">Provide 2-3 testimonials. Format: [Client Name] - [Company] - [Testimonial]</p>
                     </div>
 
                     <div class="form-group">
                         <label for="caseStudies">Case Studies/Success Stories (Optional)</label>
-                        <textarea id="caseStudies" name="caseStudies" placeholder="Describe a notable client success story or case study (200-300 words)..."></textarea>
+                        <textarea id="caseStudies" name="Case Studies" placeholder="Describe a notable client success story or case study (200-300 words)..."></textarea>
                     </div>
                 </div>
 
@@ -769,35 +755,35 @@
                         <label>What are your key competitive advantages? (Select all that apply)</label>
                         <div class="checkbox-group">
                             <div class="checkbox-item">
-                                <input type="checkbox" id="adv1" name="advantages" value="Personalized Service">
+                                <input type="checkbox" id="adv1" name="Advantages" value="Personalized Service">
                                 <label for="adv1">Personalized Service</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="adv2" name="advantages" value="Lower Fees">
+                                <input type="checkbox" id="adv2" name="Advantages" value="Lower Fees">
                                 <label for="adv2">Lower Fees</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="adv3" name="advantages" value="Quick Turnaround">
+                                <input type="checkbox" id="adv3" name="Advantages" value="Quick Turnaround">
                                 <label for="adv3">Quick Turnaround Time</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="adv4" name="advantages" value="Technology-Driven">
+                                <input type="checkbox" id="adv4" name="Advantages" value="Technology-Driven">
                                 <label for="adv4">Technology-Driven</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="adv5" name="advantages" value="Industry Expertise">
+                                <input type="checkbox" id="adv5" name="Advantages" value="Industry Expertise">
                                 <label for="adv5">Industry Expertise</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="adv6" name="advantages" value="Proactive Tax Planning">
+                                <input type="checkbox" id="adv6" name="Advantages" value="Proactive Tax Planning">
                                 <label for="adv6">Proactive Tax Planning</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="adv7" name="advantages" value="Strong Client Relationships">
+                                <input type="checkbox" id="adv7" name="Advantages" value="Strong Client Relationships">
                                 <label for="adv7">Strong Client Relationships</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="adv8" name="advantages" value="Quality Assurance">
+                                <input type="checkbox" id="adv8" name="Advantages" value="Quality Assurance">
                                 <label for="adv8">Quality Assurance</label>
                             </div>
                         </div>
@@ -805,12 +791,12 @@
 
                     <div class="form-group">
                         <label for="advantagesDetail">Elaborate on your top 3 competitive advantages (100 words each)</label>
-                        <textarea id="advantagesDetail" name="advantagesDetail" placeholder="Explain what makes you different from competitors..."></textarea>
+                        <textarea id="advantagesDetail" name="Advantages Details" placeholder="Explain what makes you different from competitors..."></textarea>
                     </div>
 
                     <div class="form-group">
                         <label for="coreValues">Core Company Values (one per line)</label>
-                        <textarea id="coreValues" name="coreValues" placeholder="Integrity&#10;Excellence&#10;Client-Focused&#10;Innovation&#10;Trust"></textarea>
+                        <textarea id="coreValues" name="Core Values" placeholder="Integrity&#10;Excellence&#10;Client-Focused&#10;Innovation&#10;Trust"></textarea>
                     </div>
                 </div>
 
@@ -820,7 +806,7 @@
 
                     <div class="form-group">
                         <label for="pricingModel">How do you primarily charge for services?</label>
-                        <select id="pricingModel" name="pricingModel">
+                        <select id="pricingModel" name="Pricing Model">
                             <option value="">Select...</option>
                             <option value="Hourly Rates">Hourly Rates</option>
                             <option value="Fixed Fees">Fixed Fees</option>
@@ -832,12 +818,12 @@
 
                     <div class="form-group">
                         <label for="pricingDetails">Pricing Details (Optional - can be kept confidential)</label>
-                        <textarea id="pricingDetails" name="pricingDetails" placeholder="Provide pricing information or range..."></textarea>
+                        <textarea id="pricingDetails" name="Pricing Details" placeholder="Provide pricing information or range..."></textarea>
                     </div>
 
                     <div class="form-group">
                         <label for="serviceProcess">Describe your typical client onboarding/service process</label>
-                        <textarea id="serviceProcess" name="serviceProcess" placeholder="Example:&#10;1. Initial Consultation - Free 30-minute meeting&#10;2. Document Review - Collect and review financial documents&#10;3. Assessment - Analyze current situation&#10;4. Proposal - Present customized service plan&#10;5. Engagement - Formalize agreement and begin services"></textarea>
+                        <textarea id="serviceProcess" name="Service Process" placeholder="Example:&#10;1. Initial Consultation - Free 30-minute meeting&#10;2. Document Review - Collect and review financial documents&#10;3. Assessment - Analyze current situation&#10;4. Proposal - Present customized service plan&#10;5. Engagement - Formalize agreement and begin services"></textarea>
                         <p class="help-text">List 3-5 steps in your process</p>
                     </div>
                 </div>
@@ -850,44 +836,40 @@
                         <label>Which online platforms do you currently use? (Select all that apply)</label>
                         <div class="checkbox-group">
                             <div class="checkbox-item">
-                                <input type="checkbox" id="platform1" name="platforms" value="Facebook">
+                                <input type="checkbox" id="platform1" name="Platforms" value="Facebook">
                                 <label for="platform1">Facebook</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="platform2" name="platforms" value="LinkedIn">
+                                <input type="checkbox" id="platform2" name="Platforms" value="LinkedIn">
                                 <label for="platform2">LinkedIn</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="platform3" name="platforms" value="Instagram">
+                                <input type="checkbox" id="platform3" name="Platforms" value="Instagram">
                                 <label for="platform3">Instagram</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="platform4" name="platforms" value="Twitter">
+                                <input type="checkbox" id="platform4" name="Platforms" value="Twitter">
                                 <label for="platform4">Twitter</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="platform5" name="platforms" value="YouTube">
+                                <input type="checkbox" id="platform5" name="Platforms" value="YouTube">
                                 <label for="platform5">YouTube</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="platform6" name="platforms" value="Client Portal">
+                                <input type="checkbox" id="platform6" name="Platforms" value="Client Portal">
                                 <label for="platform6">Client Portal</label>
-                            </div>
-                            <div class="checkbox-item">
-                                <input type="checkbox" id="platform7" name="platforms" value="None">
-                                <label for="platform7">None</label>
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="socialLinks">Social Media URLs</label>
-                        <textarea id="socialLinks" name="socialLinks" placeholder="LinkedIn: https://...&#10;Facebook: https://...&#10;Instagram: https://..."></textarea>
+                        <textarea id="socialLinks" name="Social Media URLs" placeholder="LinkedIn: https://...&#10;Facebook: https://...&#10;Instagram: https://..."></textarea>
                     </div>
 
                     <div class="form-group">
                         <label for="softwareTools">What accounting software/tools do you use?</label>
-                        <textarea id="softwareTools" name="softwareTools" placeholder="QuickBooks&#10;Xero&#10;Tax software&#10;etc."></textarea>
+                        <textarea id="softwareTools" name="Software Tools" placeholder="QuickBooks&#10;Xero&#10;Tax software&#10;etc."></textarea>
                     </div>
                 </div>
 
@@ -897,18 +879,18 @@
 
                     <div class="form-group">
                         <label for="blogTopics">What are 5-10 blog topics you'd like to cover?</label>
-                        <textarea id="blogTopics" name="blogTopics" placeholder="Tax Planning Tips for Small Businesses&#10;Year-End Tax Checklist&#10;Common Bookkeeping Mistakes&#10;etc. (one per line)"></textarea>
+                        <textarea id="blogTopics" name="Blog Topics" placeholder="Tax Planning Tips for Small Businesses&#10;Year-End Tax Checklist&#10;Common Bookkeeping Mistakes&#10;etc. (one per line)"></textarea>
                     </div>
 
                     <div class="form-group">
                         <label for="faqs">What are the most common questions clients ask?</label>
-                        <textarea id="faqs" name="faqs" placeholder="Q: How much does your service cost?&#10;A: Our pricing varies based on...&#10;&#10;Q: How long does tax preparation take?&#10;A: ..."></textarea>
+                        <textarea id="faqs" name="FAQs" placeholder="Q: How much does your service cost?&#10;A: Our pricing varies based on...&#10;&#10;Q: How long does tax preparation take?&#10;A: ..."></textarea>
                         <p class="help-text">Format: Q: [Question] | A: [Answer]</p>
                     </div>
 
                     <div class="form-group">
                         <label for="taxGuides">What tax guides or resources would you like to create?</label>
-                        <textarea id="taxGuides" name="taxGuides" placeholder="2024 Tax Deduction Guide&#10;Tax Planning for Freelancers&#10;Real Estate Tax Strategies&#10;(one per line)"></textarea>
+                        <textarea id="taxGuides" name="Tax Guides" placeholder="2024 Tax Deduction Guide&#10;Tax Planning for Freelancers&#10;Real Estate Tax Strategies&#10;(one per line)"></textarea>
                     </div>
                 </div>
 
@@ -918,7 +900,7 @@
 
                     <div class="form-group">
                         <label for="designStyle">What is your preferred website style?</label>
-                        <select id="designStyle" name="designStyle">
+                        <select id="designStyle" name="Design Style">
                             <option value="">Select...</option>
                             <option value="Professional & Conservative">Professional & Conservative</option>
                             <option value="Modern & Contemporary">Modern & Contemporary</option>
@@ -931,35 +913,35 @@
                         <label>What website features are important to you? (Select all that apply)</label>
                         <div class="checkbox-group">
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feat1" name="websiteFeatures" value="Client Portal">
+                                <input type="checkbox" id="feat1" name="Website Features" value="Client Portal">
                                 <label for="feat1">Client Portal</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feat2" name="websiteFeatures" value="Online Scheduling">
+                                <input type="checkbox" id="feat2" name="Website Features" value="Online Scheduling">
                                 <label for="feat2">Online Scheduling</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feat3" name="websiteFeatures" value="Live Chat">
+                                <input type="checkbox" id="feat3" name="Website Features" value="Live Chat">
                                 <label for="feat3">Live Chat</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feat4" name="websiteFeatures" value="Blog">
+                                <input type="checkbox" id="feat4" name="Website Features" value="Blog">
                                 <label for="feat4">Blog</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feat5" name="websiteFeatures" value="Resource Downloads">
+                                <input type="checkbox" id="feat5" name="Website Features" value="Resource Downloads">
                                 <label for="feat5">Resource Downloads</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feat6" name="websiteFeatures" value="Team Bios">
+                                <input type="checkbox" id="feat6" name="Website Features" value="Team Bios">
                                 <label for="feat6">Team Bios</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feat7" name="websiteFeatures" value="Testimonials">
+                                <input type="checkbox" id="feat7" name="Website Features" value="Testimonials">
                                 <label for="feat7">Testimonials Section</label>
                             </div>
                             <div class="checkbox-item">
-                                <input type="checkbox" id="feat8" name="websiteFeatures" value="Video Content">
+                                <input type="checkbox" id="feat8" name="Website Features" value="Video Content">
                                 <label for="feat8">Video Content</label>
                             </div>
                         </div>
@@ -967,12 +949,12 @@
 
                     <div class="form-group">
                         <label for="brandColors">Preferred Brand Colors (if any)</label>
-                        <input type="text" id="brandColors" name="brandColors" placeholder="e.g., Blue #1A4D7F, Gold #D4AF37">
+                        <input type="text" id="brandColors" name="Brand Colors" placeholder="e.g., Blue #1A4D7F, Gold #D4AF37">
                     </div>
 
                     <div class="form-group">
                         <label for="additionalNotes">Any other design notes or preferences?</label>
-                        <textarea id="additionalNotes" name="additionalNotes" placeholder="Describe any other design preferences..."></textarea>
+                        <textarea id="additionalNotes" name="Design Notes" placeholder="Describe any other design preferences..."></textarea>
                     </div>
                 </div>
 
@@ -982,22 +964,22 @@
 
                     <div class="form-group">
                         <label for="websiteGoals">What are your main goals for this website?</label>
-                        <textarea id="websiteGoals" name="websiteGoals" placeholder="Generate leads, showcase services, educate clients, build credibility, etc."></textarea>
+                        <textarea id="websiteGoals" name="Website Goals" placeholder="Generate leads, showcase services, educate clients, build credibility, etc."></textarea>
                     </div>
 
                     <div class="form-group">
                         <label for="targetAudience">Describe your ideal client/target audience</label>
-                        <textarea id="targetAudience" name="targetAudience" placeholder="Who should your website appeal to?"></textarea>
+                        <textarea id="targetAudience" name="Target Audience" placeholder="Who should your website appeal to?"></textarea>
                     </div>
 
                     <div class="form-group">
                         <label for="keyMessages">What are the 3-5 key messages you want to communicate on your website?</label>
-                        <textarea id="keyMessages" name="keyMessages" placeholder="Key message 1&#10;Key message 2&#10;Key message 3&#10;(one per line)"></textarea>
+                        <textarea id="keyMessages" name="Key Messages" placeholder="Key message 1&#10;Key message 2&#10;Key message 3&#10;(one per line)"></textarea>
                     </div>
 
                     <div class="form-group">
                         <label for="finalNotes">Any additional information or special requests for the website?</label>
-                        <textarea id="finalNotes" name="finalNotes" placeholder="Share any other details we should know..."></textarea>
+                        <textarea id="finalNotes" name="Additional Notes" placeholder="Share any other details we should know..."></textarea>
                     </div>
 
                     <div class="form-divider"></div>
@@ -1007,17 +989,17 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="contactName" class="required">Primary Contact Name</label>
-                            <input type="text" id="contactName" name="contactName" required>
+                            <input type="text" id="contactName" name="Contact Name" required>
                         </div>
                         <div class="form-group">
                             <label for="contactPhone" class="required">Contact Phone Number</label>
-                            <input type="phone" id="contactPhone" name="contactPhone" required>
+                            <input type="phone" id="contactPhone" name="Contact Phone" required>
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="contactEmail" class="required">Contact Email Address</label>
-                        <input type="email" id="contactEmail" name="contactEmail" required>
+                        <input type="email" id="contactEmail" name="Contact Email" required>
                     </div>
                 </div>
 
@@ -1081,43 +1063,6 @@
             const group = document.getElementById('additionalLocationsGroup');
             group.style.display = this.value === 'yes' ? 'block' : 'none';
         });
-
-        // Form submission
-        document.getElementById('clcForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const submitBtn = document.getElementById('submitBtn');
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-
-            // Collect form data
-            const formData = new FormData(this);
-            
-            // Send via Formsubmit.co
-            fetch(this.action, {
-                method: 'POST',
-                body: formData
-            }).then(response => {
-                // Formsubmit.co redirects on success, so if we get here it likely worked
-                document.getElementById('successMessage').classList.add('show');
-                document.getElementById('clcForm').style.display = 'none';
-                
-                // Optional: Redirect after a delay
-                setTimeout(() => {
-                    window.location.href = this.action.replace('formsubmit.co', 'formsubmit.co/thank-you');
-                }, 3000);
-            }).catch(error => {
-                showError('Error: ' + error.message + ' Please try again.');
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Submit Information';
-            });
-        });
-
-        function showError(message) {
-            const errorDiv = document.getElementById('errorMessage');
-            errorDiv.textContent = message;
-            errorDiv.classList.add('show');
-        }
 
         // Initialize - show first section
         showSection(1);
